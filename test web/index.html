@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NightShop — Belanja Aman & Terpercaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div id="authModal" class="modal-overlay">
+
+    <!-- LOGIN FORM -->
+    <div class="modal-box" id="loginBox">
+      <div class="modal-logo">Night<span>Shop</span></div>
+      <h2>Masuk ke Akun</h2>
+      <p class="modal-sub">Belanja aman, data kamu terlindungi 🔒</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="email@kamu.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <div id="loginError" class="error-msg"></div>
+      <button class="btn-primary" onclick="handleLogin()">Masuk</button>
+      <p class="switch-auth">Belum punya akun? <span onclick="showRegister()">Daftar Sekarang</span></p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="modal-box hidden" id="registerBox">
+      <div class="modal-logo">Night<span>Shop</span></div>
+      <h2>Buat Akun Baru</h2>
+      <p class="modal-sub">Gratis, cepat, dan terpercaya ✨</p>
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="regName" placeholder="Nama lengkap kamu" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="email@kamu.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min. 6 karakter" />
+      </div>
+      <div class="form-group">
+        <label>Nomor HP</label>
+        <input type="text" id="regPhone" placeholder="08xxxxxxxxxx" />
+      </div>
+      <div id="regError" class="error-msg"></div>
+      <button class="btn-primary" onclick="handleRegister()">Daftar Sekarang</button>
+      <p class="switch-auth">Sudah punya akun? <span onclick="showLogin()">Masuk</span></p>
+    </div>
+
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="hidden">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo" onclick="showPage('home')">Night<span>Shop</span></div>
+      <div class="nav-links">
+        <a class="nav-link" id="nav-home"      onclick="showPage('home')">Beranda</a>
+        <a class="nav-link" id="nav-products"  onclick="showPage('products')">Produk</a>
+        <a class="nav-link" id="nav-dashboard" onclick="showPage('dashboard')">Dashboard</a>
+      </div>
+      <div class="nav-right">
+        <div class="cart-icon" onclick="showPage('cart')">
+          🛒 <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <div class="user-chip" id="userChip"></div>
+        <button class="btn-logout" onclick="handleLogout()">Keluar</button>
+      </div>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="page-home" class="page">
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <div class="hero-badge">🔒 100% Aman &amp; Terpercaya</div>
+          <h1>Belanja Tanpa<br><span class="gradient-text">Rasa Khawatir</span></h1>
+          <p>Ribuan produk pilihan, transaksi aman, pengiriman cepat. Data kamu selalu terlindungi bersama NightShop.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('products')">Belanja Sekarang</button>
+            <button class="btn-ghost" onclick="showPage('dashboard')">Lihat Dashboard</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="stat-num">50K+</div><div class="stat-label">Produk Tersedia</div></div>
+          <div class="stat-card"><div class="stat-num">99%</div><div class="stat-label">Transaksi Aman</div></div>
+          <div class="stat-card"><div class="stat-num">200K+</div><div class="stat-label">Pengguna Aktif</div></div>
+        </div>
+      </section>
+
+      <section class="trust-bar">
+        <div class="trust-item">🔐 SSL Encrypted</div>
+        <div class="trust-item">✅ Verified Seller</div>
+        <div class="trust-item">🚚 Pengiriman Terjamin</div>
+        <div class="trust-item">💳 Pembayaran Aman</div>
+        <div class="trust-item">🔄 Garansi Uang Kembali</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Produk Unggulan</h2>
+        <div class="products-grid" id="featuredGrid"></div>
+        <div class="section-footer">
+          <button class="btn-ghost" onclick="showPage('products')">Lihat Semua Produk →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== PRODUCTS PAGE ===== -->
+    <div id="page-products" class="page hidden">
+      <div class="page-header">
+        <h1>Semua Produk</h1>
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍  Cari produk..." oninput="filterProducts()" />
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">Semua</button>
+        <button class="filter-btn" onclick="filterCategory('elektronik', this)">Elektronik</button>
+        <button class="filter-btn" onclick="filterCategory('fashion', this)">Fashion</button>
+        <button class="filter-btn" onclick="filterCategory('aksesoris', this)">Aksesoris</button>
+        <button class="filter-btn" onclick="filterCategory('gaming', this)">Gaming</button>
+      </div>
+      <div class="products-grid" id="allProductsGrid"></div>
+    </div>
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div id="page-dashboard" class="page hidden">
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+          <div class="avatar-circle" id="avatarCircle"></div>
+          <div class="sidebar-name"  id="sidebarName"></div>
+          <div class="sidebar-email" id="sidebarEmail"></div>
+          <nav class="sidebar-nav">
+            <a class="sidebar-link active" onclick="showDashTab('profile', this)">👤 Profil Saya</a>
+            <a class="sidebar-link"        onclick="showDashTab('orders', this)">📦 Pesanan Saya</a>
+            <a class="sidebar-link"        onclick="showDashTab('security', this)">🔒 Keamanan</a>
+          </nav>
+        </aside>
+        <main class="dashboard-main">
+
+          <!-- Profile Tab -->
+          <div id="dash-profile" class="dash-tab">
+            <h2>Profil Saya</h2>
+            <div class="profile-card">
+              <div class="profile-row"><span class="profile-label">Nama Lengkap</span><span class="profile-val" id="profName"></span></div>
+              <div class="profile-row"><span class="profile-label">Email</span><span class="profile-val" id="profEmail"></span></div>
+              <div class="profile-row"><span class="profile-label">Nomor HP</span><span class="profile-val" id="profPhone"></span></div>
+              <div class="profile-row"><span class="profile-label">Bergabung Sejak</span><span class="profile-val" id="profJoined"></span></div>
+              <div class="profile-row"><span class="profile-label">Total Pesanan</span><span class="profile-val" id="profOrders"></span></div>
+              <div class="profile-row"><span class="profile-label">Total Belanja</span><span class="profile-val" id="profSpend"></span></div>
+            </div>
+          </div>
+
+          <!-- Orders Tab -->
+          <div id="dash-orders" class="dash-tab hidden">
+            <h2>Pesanan Saya</h2>
+            <div id="ordersList"></div>
+          </div>
+
+          <!-- Security Tab -->
+          <div id="dash-security" class="dash-tab hidden">
+            <h2>Keamanan Akun</h2>
+            <div class="security-list">
+              <div class="security-item">
+                <div class="sec-icon">🔐</div>
+                <div class="sec-info">
+                  <div class="sec-title">Enkripsi SSL 256-bit</div>
+                  <div class="sec-desc">Semua data ditransmisikan dengan enkripsi tingkat tinggi</div>
+                </div>
+                <div class="badge-ok">Aktif</div>
+              </div>
+              <div class="security-item">
+                <div class="sec-icon">✅</div>
+                <div class="sec-info">
+                  <div class="sec-title">Verifikasi Email</div>
+                  <div class="sec-desc">Akun kamu telah terverifikasi dan terlindungi</div>
+                </div>
+                <div class="badge-ok">Terverifikasi</div>
+              </div>
+              <div class="security-item">
+                <div class="sec-icon">🛡️</div>
+                <div class="sec-info">
+                  <div class="sec-title">Proteksi Data Pribadi</div>
+                  <div class="sec-desc">Data dijaga sesuai kebijakan privasi NightShop</div>
+                </div>
+                <div class="badge-ok">Terlindungi</div>
+              </div>
+              <div class="security-item">
+                <div class="sec-icon">💳</div>
+                <div class="sec-info">
+                  <div class="sec-title">Transaksi Aman</div>
+                  <div class="sec-desc">Setiap pembayaran diproses melalui gateway terenkripsi</div>
+                </div>
+                <div class="badge-ok">Aman</div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== CART PAGE ===== -->
+    <div id="page-cart" class="page hidden">
+      <div class="page-header"><h1>🛒 Keranjang Belanja</h1></div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+          <h3>Ringkasan Pesanan</h3>
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+          <div class="summary-row"><span>Ongkos Kirim</span><span>Rp 15.000</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="grandTotal">Rp 15.000</span></div>
+          <button class="btn-primary btn-block" onclick="checkout()">Bayar Sekarang 🔒</button>
+          <p class="secure-note">🔐 Pembayaran dienkripsi &amp; aman</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#app -->
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
